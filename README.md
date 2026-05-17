@@ -1,13 +1,42 @@
 ---
-title: ChannelA Voice
-emoji: 🌖
-colorFrom: green
-colorTo: purple
-sdk: gradio
-sdk_version: 6.14.0
-python_version: '3.13'
+title: 채널A 보이스 생성기
+emoji: 🎙️
+colorFrom: blue
+colorTo: indigo
+sdk: streamlit
+sdk_version: 1.57.0
 app_file: app.py
 pinned: false
+license: mit
 ---
 
-Check out the configuration reference at https://huggingface.co/docs/hub/spaces-config-reference
+# 🎙️ 채널A 보이스 생성기 (Text-To-Sound)
+
+재판·진술서 텍스트를 뉴스 리포트 음성으로 변환하는 업무 도구입니다.  
+[Supertonic v3](https://huggingface.co/Supertone/supertonic-3) 온디바이스 TTS 엔진 기반.
+
+## 사용 방법
+
+1. 원고를 입력합니다. 직접인용은 `"큰따옴표"`로 감싸주세요.
+2. **세그먼트 분석** 버튼으로 나레이션 / 직접인용을 자동 구분합니다.
+3. 각 구간의 목소리·속도·음질을 개별 설정합니다.
+4. **음성 생성** 버튼을 누르면 WAV 파일을 다운로드할 수 있습니다.
+
+## 제어 가능한 파라미터
+
+| 파라미터 | 범위 | 설명 |
+|---------|------|------|
+| 목소리 | F1–F5 / M1–M5 | 여성 5종 + 남성 5종, 음색 각기 다름 |
+| 속도 | 0.7x – 2.0x | 발화 속도 |
+| 음질 (steps) | 5 – 12 | 높을수록 자연스럽고 생성 시간 증가 |
+| 구간 간 침묵 | 0.0 – 2.0초 | 나레이션↔인용 사이 무음 길이 |
+| 청크 내 침묵 | 0.0 – 1.0초 | 청크 간 간격 |
+| 청크 길이 | 100 – 500자 | 한 번에 처리할 최대 문자 수 |
+| 표현 태그 | `<laugh>` `<breath>` `<sigh>` | 텍스트에 직접 삽입 |
+
+## 입력 예시
+
+```
+검사는 "피고인이 현장에 있었다"고 주장했으며,
+피고인은 "저는 그날 집에 있었습니다 <sigh>"라고 반박했습니다.
+```
