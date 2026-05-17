@@ -590,6 +590,12 @@ with tab_main:
     with col_right:
         st.markdown('<div class="global-panel">', unsafe_allow_html=True)
         st.markdown('<h4>⚙️ 전체 설정</h4>', unsafe_allow_html=True)
+        st.markdown("""
+<div style="background:#0d1f40;border:1px solid #1e3a6e;border-left:3px solid #f59e0b;
+            border-radius:8px;padding:9px 12px;margin-bottom:14px;
+            color:#94a3b8;font-size:0.78rem;line-height:1.5;">
+    ⚠️ 아래 설정은 <b style="color:#fbbf24;">음성 생성 시작</b> 전에 완료해주세요.
+</div>""", unsafe_allow_html=True)
 
         st.markdown('<div class="ctrl-label">🌐 언어</div>', unsafe_allow_html=True)
         lang_label = st.selectbox("언어", LANG_LABELS, index=0,
