@@ -937,3 +937,13 @@ with tab_info:
     </div>
 </div>
 """, unsafe_allow_html=True)
+
+# ── Footer ────────────────────────────────────────────────────────────────────
+st.markdown("""
+<div style="text-align:center; color:#334155; font-size:0.8rem;
+            padding:20px 0 8px; border-top:1px solid #1a2540; margin-top:24px;">
+    수정·보완·개선 문의는 지니어스 메일
+    <a href="mailto:passio@" style="color:#475569; text-decoration:none;">passio@</a>
+    또는 내선번호 <span style="color:#64748b; font-weight:600;">0924</span>로 주시기 바랍니다.
+</div>
+""", unsafe_allow_html=True)
