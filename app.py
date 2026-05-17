@@ -4,6 +4,7 @@ import re
 import numpy as np
 import scipy.io.wavfile as wavfile
 import streamlit as st
+import streamlit.components.v1 as components
 
 # ── Page config ───────────────────────────────────────────────────────────────
 st.set_page_config(
@@ -310,24 +311,24 @@ hr { border-color: #1e3a6e !important; margin: 16px 0 !important; }
 </style>
 """, unsafe_allow_html=True)
 
-# ── Auto-focus on textarea via JS ─────────────────────────────────────────────
-st.markdown("""
+# ── Auto-focus on textarea (parent iframe 접근) ───────────────────────────────
+components.html("""
 <script>
 (function() {
-    function focusTextarea() {
-        const ta = document.querySelector('textarea');
-        if (ta) { ta.focus(); return true; }
+    function focus() {
+        var ta = window.parent.document.querySelector('textarea');
+        if (ta) { ta.focus(); ta.setSelectionRange(0,0); return true; }
         return false;
     }
-    if (!focusTextarea()) {
-        const obs = new MutationObserver(() => {
-            if (focusTextarea()) obs.disconnect();
-        });
-        obs.observe(document.body, { childList: true, subtree: true });
+    if (!focus()) {
+        var tries = 0;
+        var t = setInterval(function() {
+            if (focus() || ++tries > 20) clearInterval(t);
+        }, 150);
     }
 })();
 </script>
-""", unsafe_allow_html=True)
+""", height=0)
 
 # ── Header ────────────────────────────────────────────────────────────────────
 st.markdown("""
@@ -355,6 +356,42 @@ VOICE_LABELS = list(VOICES.keys())
 VOICE_IDS    = list(VOICES.values())
 DEFAULT_NARR  = "F1"
 DEFAULT_QUOTE = "M1"
+
+LANGUAGES = {
+    "🇰🇷 한국어": "ko",
+    "🇺🇸 영어": "en",
+    "🇯🇵 일본어": "ja",
+    "🇩🇪 독일어": "de",
+    "🇫🇷 프랑스어": "fr",
+    "🇪🇸 스페인어": "es",
+    "🇵🇹 포르투갈어": "pt",
+    "🇷🇺 러시아어": "ru",
+    "🇮🇳 힌디어": "hi",
+    "🇮🇹 이탈리아어": "it",
+    "🇻🇳 베트남어": "vi",
+    "🇸🇦 아랍어": "ar",
+    "🇳🇱 네덜란드어": "nl",
+    "🇵🇱 폴란드어": "pl",
+    "🇹🇷 터키어": "tr",
+    "🇺🇦 우크라이나어": "uk",
+    "🇸🇪 스웨덴어": "sv",
+    "🇩🇰 덴마크어": "da",
+    "🇫🇮 핀란드어": "fi",
+    "🇬🇷 그리스어": "el",
+    "🇨🇿 체코어": "cs",
+    "🇸🇰 슬로바키아어": "sk",
+    "🇭🇺 헝가리어": "hu",
+    "🇷🇴 루마니아어": "ro",
+    "🇧🇬 불가리아어": "bg",
+    "🇭🇷 크로아티아어": "hr",
+    "🇮🇩 인도네시아어": "id",
+    "🇱🇹 리투아니아어": "lt",
+    "🇱🇻 라트비아어": "lv",
+    "🇪🇪 에스토니아어": "et",
+    "🌐 자동 감지": "na",
+}
+LANG_LABELS = list(LANGUAGES.keys())
+LANG_CODES  = list(LANGUAGES.values())
 
 
 # ── TTS loader ────────────────────────────────────────────────────────────────
@@ -430,7 +467,7 @@ with tab_main:
             key="text_input",
         )
 
-        parse_btn = st.button("🔍 세그먼트 분석", type="primary")
+        parse_btn = st.button("🔍 텍스트 분석", type="primary")
 
         if parse_btn:
             if not text_input.strip():
@@ -453,7 +490,7 @@ with tab_main:
 <div style="margin-top:36px; text-align:center;">
     <div style="font-size:2.8rem; opacity:0.3;">🎙️</div>
     <div style="color:#334155; font-size:0.88rem; margin-top:8px;">
-        원고를 입력하고 <b style="color:#3b82f6;">세그먼트 분석</b>을 눌러주세요
+        원고를 입력하고 <b style="color:#3b82f6;">텍스트 분석</b>을 눌러주세요
     </div>
 </div>""", unsafe_allow_html=True)
         else:
@@ -525,20 +562,28 @@ with tab_main:
         st.markdown('<div class="global-panel">', unsafe_allow_html=True)
         st.markdown('<h4>⚙️ 전체 설정</h4>', unsafe_allow_html=True)
 
-        st.markdown('<div class="ctrl-label">구간 간 침묵 (초)</div>', unsafe_allow_html=True)
-        seg_gap = st.slider("구간 간 침묵", 0.0, 2.0, 0.5, 0.1,
+        st.markdown('<div class="ctrl-label">🌐 언어</div>', unsafe_allow_html=True)
+        lang_label = st.selectbox("언어", LANG_LABELS, index=0,
+                                  label_visibility="collapsed", key="lang_select")
+        selected_lang = LANGUAGES[lang_label]
+
+        st.markdown('<div class="ctrl-label" style="margin-top:12px;">발화 사이 Pause (초)</div>',
+                    unsafe_allow_html=True)
+        seg_gap = st.slider("발화 사이 Pause", 0.0, 2.0, 0.5, 0.1,
                             label_visibility="collapsed", key="seg_gap",
-                            help="나레이션↔인용 사이 무음 길이")
+                            help="나레이션과 인용문 사이에 넣는 Pause")
 
-        st.markdown('<div class="ctrl-label" style="margin-top:10px;">청크 내 침묵 (초)</div>',
+        st.markdown('<div class="ctrl-label" style="margin-top:10px;">문장 내 Pause (초)</div>',
                     unsafe_allow_html=True)
-        chunk_silence = st.slider("청크 내 침묵", 0.0, 1.0, 0.3, 0.05,
-                                  label_visibility="collapsed", key="chunk_silence")
+        chunk_silence = st.slider("문장 내 Pause", 0.0, 1.0, 0.3, 0.05,
+                                  label_visibility="collapsed", key="chunk_silence",
+                                  help="긴 문장을 나눠 읽을 때 각 구절 사이의 Pause")
 
-        st.markdown('<div class="ctrl-label" style="margin-top:10px;">청크 길이 (문자)</div>',
+        st.markdown('<div class="ctrl-label" style="margin-top:10px;">한 번에 읽을 글자 수</div>',
                     unsafe_allow_html=True)
-        chunk_len = st.slider("청크 길이", 100, 500, 300, 50,
-                              label_visibility="collapsed", key="chunk_len")
+        chunk_len = st.slider("한 번에 읽을 글자 수", 100, 500, 300, 50,
+                              label_visibility="collapsed", key="chunk_len",
+                              help="길수록 빠르지만 불안정할 수 있음. 기본값 300 권장")
 
         st.markdown("""
 <div class="tag-ref">
@@ -590,7 +635,7 @@ with tab_main:
                 s = st.session_state.seg_settings[i]
                 style = tts.get_voice_style(voice_name=s["voice"])
                 wav_arr, _ = tts.synthesize(
-                    text=seg["text"], voice_style=style, lang="ko",
+                    text=seg["text"], voice_style=style, lang=selected_lang,
                     total_steps=s["steps"], speed=s["speed"],
                     max_chunk_length=chunk_len, silence_duration=chunk_silence,
                 )
@@ -644,7 +689,7 @@ with tab_guide:
   <div class="guide-card">
     <div class="guide-num g2">2</div>
     <div>
-      <div class="guide-title">🔍 세그먼트 분석</div>
+      <div class="guide-title">🔍 구간 자동 분석</div>
       <div class="guide-desc">
         버튼을 누르면 원고가 자동 분리됩니다.<br>
         <span style="color:#10b981;">■</span> 초록 = 나레이션<br>
