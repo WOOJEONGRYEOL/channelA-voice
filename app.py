@@ -718,7 +718,7 @@ with tab_guide:
   <div class="guide-card">
     <div class="guide-num g2">2</div>
     <div>
-      <div class="guide-title">🔍 구간 자동 분석</div>
+      <div class="guide-title">🔍 텍스트 자동 분석</div>
       <div class="guide-desc">
         버튼을 누르면 원고가 자동 분리됩니다.<br>
         <span style="color:#10b981;">■</span> 초록 = 나레이션<br>
