@@ -158,25 +158,54 @@ header[data-testid="stHeader"] { background: transparent; }
 }
 .stButton > button:hover { opacity: 0.85 !important; }
 
-/* ─── Selectbox: bright text ─── */
-.stSelectbox div[data-baseweb="select"] > div,
-.stSelectbox div[data-baseweb="select"] span,
-.stSelectbox [data-testid="stMarkdownContainer"],
-div[role="option"] span,
-div[data-baseweb="popover"] li span {
+/* ─── Selectbox: 닫힌 상태 + 열린 상태 모두 강제 ─── */
+/* 컨테이너 배경 */
+.stSelectbox > div,
+.stSelectbox > div > div,
+div[data-baseweb="select"],
+div[data-baseweb="select"] > div,
+div[data-baseweb="select"] > div > div {
+    background-color: #131929 !important;
     color: #e2e8f0 !important;
 }
-.stSelectbox div[data-baseweb="select"] {
-    background: #131929 !important;
+/* 선택된 값 텍스트 */
+div[data-baseweb="select"] [data-baseweb="selected-option"],
+div[data-baseweb="select"] [data-baseweb="selected-option"] span,
+div[data-baseweb="select"] input,
+div[data-baseweb="select"] > div > div > div,
+div[data-baseweb="select"] > div > div > div > div,
+div[data-baseweb="select"] > div > div > div span {
+    color: #e2e8f0 !important;
+    background-color: #131929 !important;
+}
+/* 테두리 */
+div[data-baseweb="select"] > div {
     border: 1px solid #1e3a6e !important;
     border-radius: 8px !important;
 }
-/* Dropdown options */
-ul[data-baseweb="menu"] li {
-    background: #131929 !important;
+div[data-baseweb="select"] > div:focus-within {
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.2) !important;
+}
+/* 화살표 아이콘 */
+div[data-baseweb="select"] svg { fill: #64748b !important; }
+/* 드롭다운 열린 목록 */
+ul[data-baseweb="menu"],
+ul[data-baseweb="menu"] li,
+div[data-baseweb="popover"],
+div[data-baseweb="popover"] > div {
+    background-color: #131929 !important;
     color: #e2e8f0 !important;
 }
-ul[data-baseweb="menu"] li:hover { background: #1e3a6e !important; }
+ul[data-baseweb="menu"] li { border-bottom: 1px solid #1a2540 !important; }
+ul[data-baseweb="menu"] li:hover,
+ul[data-baseweb="menu"] [aria-selected="true"] {
+    background-color: #1e3a6e !important;
+}
+ul[data-baseweb="menu"] li span,
+ul[data-baseweb="menu"] li div {
+    color: #e2e8f0 !important;
+}
 
 /* ─── Text area ─── */
 .stTextArea textarea {
