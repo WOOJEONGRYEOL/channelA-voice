@@ -8,7 +8,7 @@ import streamlit.components.v1 as components
 
 # ── Page config ───────────────────────────────────────────────────────────────
 st.set_page_config(
-    page_title="채널A 보이스 생성기",
+    page_title="채널A AI 싱크 박스",
     page_icon="🎙️",
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -21,7 +21,7 @@ st.markdown("""
 
 html, body, .stApp {
     background: linear-gradient(160deg, #080c18 0%, #0d1324 70%, #111827 100%) !important;
-    color: #e2e8f0;
+    color: #f1f5f9;
     font-family: 'Inter', sans-serif;
 }
 .block-container { padding-top: 0 !important; max-width: 1280px; }
@@ -42,7 +42,7 @@ header[data-testid="stHeader"] { background: transparent; }
     margin: 0; letter-spacing: -0.5px;
 }
 .studio-sub {
-    color: #475569; font-size: 0.8rem; margin-top: 5px;
+    color: #94a3b8; font-size: 0.8rem; margin-top: 5px;
     letter-spacing: 1.2px; text-transform: uppercase;
 }
 .waveform-bar {
@@ -78,7 +78,7 @@ header[data-testid="stHeader"] { background: transparent; }
     padding: 0 16px; gap: 0; overflow-x: auto;
 }
 .stTabs [data-baseweb="tab"] {
-    color: #475569; font-weight: 600; font-size: 0.88rem;
+    color: #94a3b8; font-weight: 600; font-size: 0.88rem;
     padding: 13px 20px; border-radius: 0;
     border-bottom: 2px solid transparent; white-space: nowrap;
 }
@@ -110,7 +110,7 @@ header[data-testid="stHeader"] { background: transparent; }
 /* ─── Control labels ─── */
 .ctrl-label {
     font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
-    letter-spacing: 0.8px; color: #64748b; margin-bottom: 3px;
+    letter-spacing: 0.8px; color: #94a3b8; margin-bottom: 3px;
 }
 
 /* ─── Global settings panel ─── */
@@ -137,7 +137,7 @@ header[data-testid="stHeader"] { background: transparent; }
     font-family: 'Courier New', monospace; font-size: 0.8rem;
     margin: 2px 4px 2px 0;
 }
-.tag-meaning { color: #64748b; font-size: 0.75rem; }
+.tag-meaning { color: #94a3b8; font-size: 0.75rem; }
 
 /* ─── Download button ─── */
 .dl-btn-wrap .stDownloadButton > button {
@@ -244,8 +244,8 @@ audio { border-radius: 10px; width: 100%; }
 .g1 { background: #3b82f6; } .g2 { background: #10b981; }
 .g3 { background: #a78bfa; } .g4 { background: #f59e0b; }
 .g5 { background: #2dd4bf; }
-.guide-title { font-weight: 700; color: #e2e8f0; font-size: 0.95rem; margin-bottom: 5px; }
-.guide-desc  { color: #94a3b8; font-size: 0.83rem; line-height: 1.6; }
+.guide-title { font-weight: 700; color: #f1f5f9; font-size: 0.95rem; margin-bottom: 5px; }
+.guide-desc  { color: #cbd5e1; font-size: 0.83rem; line-height: 1.6; }
 .guide-code  {
     display: inline-block; background: #0d1324; border: 1px solid #1e3a6e;
     border-radius: 5px; padding: 1px 7px; font-family: monospace;
@@ -255,7 +255,7 @@ audio { border-radius: 10px; width: 100%; }
     background: #0d1324; border: 1px solid #1e3a6e; border-left: 3px solid #f59e0b;
     border-radius: 10px; padding: 14px 18px; margin-top: 4px;
 }
-.example-box p { color: #94a3b8; font-size: 0.87rem; line-height: 1.7; margin: 0; }
+.example-box p { color: #cbd5e1; font-size: 0.87rem; line-height: 1.7; margin: 0; }
 
 /* ─── Tech info ─── */
 .info-card {
@@ -268,7 +268,7 @@ audio { border-radius: 10px; width: 100%; }
     letter-spacing: 0.8px; margin: 0 0 14px 0;
     padding-bottom: 10px; border-bottom: 1px solid #1e3a6e;
 }
-.info-card p, .info-card li { color: #94a3b8; font-size: 0.88rem; line-height: 1.7; }
+.info-card p, .info-card li { color: #cbd5e1; font-size: 0.88rem; line-height: 1.7; }
 .badge {
     display: inline-block; padding: 4px 13px; border-radius: 20px;
     font-size: 0.76rem; font-weight: 700; margin: 3px 3px;
@@ -284,11 +284,11 @@ audio { border-radius: 10px; width: 100%; }
     padding: 16px 10px; text-align: center;
 }
 .metric-val { font-size: 1.7rem; font-weight: 800; color: #60a5fa; line-height: 1.1; }
-.metric-lbl { font-size: 0.68rem; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+.metric-lbl { font-size: 0.68rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
 .arch-item  { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
 .arch-icon  { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
-.arch-name  { color: #e2e8f0; font-weight: 600; font-size: 0.88rem; }
-.arch-desc  { color: #64748b; font-size: 0.8rem; margin-top: 2px; }
+.arch-name  { color: #f1f5f9; font-weight: 600; font-size: 0.88rem; }
+.arch-desc  { color: #94a3b8; font-size: 0.8rem; margin-top: 2px; }
 .pipeline-row {
     display: flex; align-items: center; gap: 6px;
     flex-wrap: wrap; margin: 14px 0;
@@ -337,6 +337,35 @@ audio { border-radius: 10px; width: 100%; }
 
 /* Divider */
 hr { border-color: #1e3a6e !important; margin: 16px 0 !important; }
+
+/* ─── Expander (구간 박스) 다크 처리 ─── */
+[data-testid="stExpander"] {
+    background: #0d1f40 !important;
+    border: 1px solid #1e3a6e !important;
+    border-radius: 10px !important;
+}
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary span,
+[data-testid="stExpander"] summary p {
+    color: #f1f5f9 !important;
+    font-weight: 600 !important;
+}
+[data-testid="stExpander"] > div > div {
+    background: transparent !important;
+}
+[data-testid="stExpander"] svg { color: #94a3b8 !important; }
+
+/* ─── Streamlit 위젯 라벨 밝기 ─── */
+[data-testid="stWidgetLabel"] p,
+.stSlider label, .stSelectbox label {
+    color: #cbd5e1 !important;
+}
+
+/* ─── Slider 값 텍스트 ─── */
+[data-testid="stTickBarMin"], [data-testid="stTickBarMax"],
+[data-testid="stSliderThumbValue"] {
+    color: #94a3b8 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -363,7 +392,7 @@ components.html("""
 st.markdown("""
 <div class="studio-header">
     <div class="studio-logo">🎙️ &nbsp; 📻 &nbsp; 🎚️</div>
-    <div class="studio-title">채널A 보이스 생성기 (Text-To-Sound)</div>
+    <div class="studio-title">채널A AI 싱크 박스</div>
     <div class="studio-sub">Powered by Supertonic TTS · On-Device AI</div>
     <div class="waveform-bar">
         <span></span><span></span><span></span><span></span><span></span>
@@ -518,8 +547,8 @@ with tab_main:
             st.markdown("""
 <div style="margin-top:36px; text-align:center;">
     <div style="font-size:2.8rem; opacity:0.3;">🎙️</div>
-    <div style="color:#334155; font-size:0.88rem; margin-top:8px;">
-        원고를 입력하고 <b style="color:#3b82f6;">텍스트 분석</b>을 눌러주세요
+    <div style="color:#94a3b8; font-size:0.88rem; margin-top:8px;">
+        원고를 입력하고 <b style="color:#60a5fa;">텍스트 분석</b>을 눌러주세요
     </div>
 </div>""", unsafe_allow_html=True)
         else:
@@ -578,12 +607,12 @@ with tab_main:
                     if is_q:
                         st.markdown("""
 <div style="margin-top:6px;">
-    <span style="color:#475569;font-size:0.74rem;text-transform:uppercase;letter-spacing:0.5px;">표현 태그</span>
+    <span style="color:#94a3b8;font-size:0.74rem;text-transform:uppercase;letter-spacing:0.5px;">표현 태그</span>
     &nbsp;
     <span class="tag-pill">&lt;laugh&gt;</span><span class="tag-meaning">웃음</span>&nbsp;
     <span class="tag-pill">&lt;breath&gt;</span><span class="tag-meaning">숨소리</span>&nbsp;
     <span class="tag-pill">&lt;sigh&gt;</span><span class="tag-meaning">한숨</span>
-    <span style="color:#334155;font-size:0.74rem;"> — 텍스트 안에 직접 삽입</span>
+    <span style="color:#94a3b8;font-size:0.74rem;"> — 텍스트 안에 직접 삽입</span>
 </div>""", unsafe_allow_html=True)
 
     # ── 우측 패널 ─────────────────────────────────────────────────────
@@ -662,7 +691,7 @@ with tab_main:
             for i, seg in enumerate(segs):
                 lbl = "직접인용" if seg["type"] == "quote" else "나레이션"
                 status.markdown(
-                    f'<div style="color:#64748b;font-size:0.83rem;">'
+                    f'<div style="color:#cbd5e1;font-size:0.83rem;">'
                     f'[{i+1}/{total}] {lbl}: {seg["text"][:45]}…</div>',
                     unsafe_allow_html=True)
                 pbar.progress(i / total)
@@ -763,7 +792,7 @@ with tab_guide:
       <div class="guide-desc">
         <b>음성 생성 시작</b> 클릭 →<br>
         재생 확인 후 <b>WAV 파일 저장하기</b><br>
-        <span style="color:#475569;font-size:0.78rem;">최초 실행 시 모델 다운로드 1회 (약 268MB)</span>
+        <span style="color:#94a3b8;font-size:0.78rem;">최초 실행 시 모델 다운로드 1회 (약 268MB)</span>
       </div>
     </div>
   </div>
@@ -829,7 +858,7 @@ with tab_info:
             <div class="metric-lbl">샘플레이트 (Hz)</div>
         </div>
     </div>
-    <p style="color:#475569;font-size:0.8rem;margin:0;">* M4 Pro CPU 기준 · GPU 불필요 · 완전 오프라인 동작</p>
+    <p style="color:#94a3b8;font-size:0.8rem;margin:0;">* M4 Pro CPU 기준 · GPU 불필요 · 완전 오프라인 동작</p>
 </div>
 
 <div class="info-card">
@@ -837,13 +866,13 @@ with tab_info:
     <div class="pipeline-row">
         <div class="pipe-box">텍스트 입력</div>
         <div class="pipe-arrow">→</div>
-        <div class="pipe-box">Text Encoder<br><span style="color:#475569;font-size:0.72rem;">ConvNeXt</span></div>
+        <div class="pipe-box">Text Encoder<br><span style="color:#94a3b8;font-size:0.72rem;">ConvNeXt</span></div>
         <div class="pipe-arrow">→</div>
-        <div class="pipe-box">Latent Denoiser<br><span style="color:#475569;font-size:0.72rem;">Flow-matching</span></div>
+        <div class="pipe-box">Latent Denoiser<br><span style="color:#94a3b8;font-size:0.72rem;">Flow-matching</span></div>
         <div class="pipe-arrow">→</div>
         <div class="pipe-box">Duration Predictor</div>
         <div class="pipe-arrow">→</div>
-        <div class="pipe-box">Voice Decoder<br><span style="color:#475569;font-size:0.72rem;">Vocoder</span></div>
+        <div class="pipe-box">Voice Decoder<br><span style="color:#94a3b8;font-size:0.72rem;">Vocoder</span></div>
         <div class="pipe-arrow">→</div>
         <div class="pipe-box">WAV 출력</div>
     </div>
@@ -940,10 +969,10 @@ with tab_info:
 
 # ── Footer ────────────────────────────────────────────────────────────────────
 st.markdown("""
-<div style="text-align:center; color:#334155; font-size:0.8rem;
-            padding:20px 0 8px; border-top:1px solid #1a2540; margin-top:24px;">
+<div style="text-align:center; color:#94a3b8; font-size:0.8rem;
+            padding:20px 0 8px; border-top:1px solid #1e3a6e; margin-top:24px;">
     수정·보완·개선 문의는 지니어스 메일
-    <a href="mailto:passio@" style="color:#475569; text-decoration:none;">passio@</a>
-    또는 내선번호 <span style="color:#64748b; font-weight:600;">0924</span>로 주시기 바랍니다.
+    <a href="mailto:passio@" style="color:#60a5fa; text-decoration:none;">passio@</a>
+    또는 내선번호 <span style="color:#cbd5e1; font-weight:600;">0924</span>로 주시기 바랍니다.
 </div>
 """, unsafe_allow_html=True)
