@@ -500,24 +500,13 @@ def to_wav_bytes(parts: list[np.ndarray], gap_sec: float) -> bytes:
     return buf.getvalue()
 
 
-# ── 입력 예시 ─────────────────────────────────────────────────────────────────
-EXAMPLES = [
-    {
-        "title": "① 범죄 진술 — 피의자 직접인용",
-        "text": '"저는 그날 오후 7시부터 줄곧 집에 있었고 아무도 만나지 않았습니다"',
-    },
-    {
-        "title": "② 나레이션 + 목격자 직접인용",
-        "text": '60대 이모씨는 "연기 냄새에 잠을 깼는데 복도가 이미 불길에 휩싸여 있었습니다"라고 당시 상황을 전했습니다.',
-    },
-    {
-        "title": "③ 두 인물 직접인용 + 감정 태그",
-        "text": (
-            '서래는 "처음부터 좋았습니다. <laugh> 날 책임질 형사가 <breath> 품위 있어서요."라고 말했고, '
-            '이에 대해 해준은 "경찰치고는 품위 있다 이건가요? <sigh> 한국인치고는? 남자치고는?"이라고 응수했다.'
-        ),
-    },
-]
+# ── 기본 입력 텍스트 (예시 3개 미리 채움) ────────────────────────────────────
+DEFAULT_TEXT = (
+    '"저는 그날 오후 7시부터 줄곧 집에 있었고 아무도 만나지 않았습니다"\n\n'
+    '60대 이모씨는 "연기 냄새에 잠을 깼는데 복도가 이미 불길에 휩싸여 있었습니다"라고 당시 상황을 전했습니다.\n\n'
+    '서래는 "처음부터 좋았습니다. <laugh> 날 책임질 형사가 <breath> 품위 있어서요."라고 말했고, '
+    '이에 대해 해준은 "경찰치고는 품위 있다 이건가요? <sigh> 한국인치고는? 남자치고는?"이라고 응수했다.'
+)
 
 # ── Tabs ──────────────────────────────────────────────────────────────────────
 tab_main, tab_guide, tab_info = st.tabs([
@@ -534,61 +523,35 @@ with tab_main:
     col_left, col_right = st.columns([3, 1], gap="large")
 
     with col_left:
-        # 예시 로드 요청 처리 (버튼 클릭 → rerun 전에 세션 반영)
-        if st.session_state.get("_load_example"):
-            st.session_state["text_input"] = st.session_state.pop("_load_example")
+        # 첫 방문 시 예시 텍스트 미리 채움
+        if "text_input" not in st.session_state:
+            st.session_state["text_input"] = DEFAULT_TEXT
 
         st.markdown('<div class="ctrl-label">📝 원고 입력 — 직접인용은 "큰따옴표"로 감싸세요</div>',
                     unsafe_allow_html=True)
-        text_input = st.text_area(
-            label="원고",
-            label_visibility="collapsed",
-            placeholder=(
-                '직접인용은 "큰따옴표"로 감싸주세요.\n'
-                '아래 예시 보기에서 샘플 문장을 불러올 수 있습니다.\n\n'
-                '예) 검사는 "피고인이 현장에 있었다"고 주장했으며,\n'
-                '피고인은 "저는 그날 집에 있었습니다"라고 반박했습니다.'
-            ),
-            height=160,
-            key="text_input",
-        )
 
-        # ── 태그 삽입 버튼 (JavaScript로 커서 위치에 삽입) ──
+        # ── 태그 삽입 버튼 (항상 표시) ──
         components.html("""
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 body { background:transparent; }
-.row  { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:3px 0; }
-.toggle {
-    background:#0f172a; border:1px solid #334155; color:#94a3b8;
-    padding:4px 12px; border-radius:6px; font-size:0.8rem;
-    font-family:Inter,sans-serif; cursor:pointer; transition:all 0.15s;
-}
-.toggle:hover { border-color:#60a5fa; color:#60a5fa; }
-.tags { display:none; align-items:center; gap:6px; flex-wrap:wrap; }
-.tags.open { display:flex; }
-.tag-row { display:flex; align-items:center; gap:4px; }
-.tag-lbl { color:#c4b5fd; font-family:'Courier New',monospace; font-size:0.8rem; white-space:nowrap; }
-.add-btn {
-    background:#1a1040; border:1px solid #4c1d95; color:#c4b5fd;
-    padding:2px 9px; border-radius:5px; font-size:0.78rem;
-    font-family:Inter,sans-serif; cursor:pointer; transition:background 0.15s;
-}
-.add-btn:hover { background:#2d1b69; color:#e9d5ff; }
+.row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:2px 0 4px; }
+.lbl { color:#64748b; font-size:0.68rem; text-transform:uppercase;
+       letter-spacing:0.8px; font-family:Inter,sans-serif; white-space:nowrap; }
+.item { display:flex; align-items:center; gap:4px; }
+.tag  { color:#c4b5fd; font-family:'Courier New',monospace; font-size:0.8rem; white-space:nowrap; }
+.btn  { background:#1a1040; border:1px solid #4c1d95; color:#c4b5fd;
+        padding:1px 8px; border-radius:5px; font-size:0.85rem; font-weight:700;
+        cursor:pointer; transition:background 0.15s; line-height:1.6; }
+.btn:hover { background:#2d1b69; color:#e9d5ff; }
 </style>
 <div class="row">
-  <button class="toggle" onclick="toggle()">감정 추가 ▾</button>
-  <div class="tags" id="tags">
-    <div class="tag-row"><span class="tag-lbl">&lt;laugh&gt;(웃음)</span><button class="add-btn" onclick="ins('&lt;laugh&gt;')">추가</button></div>
-    <div class="tag-row"><span class="tag-lbl">&lt;breath&gt;(호흡)</span><button class="add-btn" onclick="ins('&lt;breath&gt;')">추가</button></div>
-    <div class="tag-row"><span class="tag-lbl">&lt;sigh&gt;(한숨)</span><button class="add-btn" onclick="ins('&lt;sigh&gt;')">추가</button></div>
-  </div>
+  <span class="lbl">감정 태그</span>
+  <div class="item"><span class="tag">&lt;laugh&gt;(웃음)</span><button class="btn" onclick="ins('&lt;laugh&gt;')">+</button></div>
+  <div class="item"><span class="tag">&lt;breath&gt;(호흡)</span><button class="btn" onclick="ins('&lt;breath&gt;')">+</button></div>
+  <div class="item"><span class="tag">&lt;sigh&gt;(한숨)</span><button class="btn" onclick="ins('&lt;sigh&gt;')">+</button></div>
 </div>
 <script>
-function toggle() {
-    var t = document.getElementById('tags');
-    t.classList.toggle('open');
-}
 function ins(tag) {
     var doc = window.parent.document;
     var ta  = doc.querySelector('textarea');
@@ -604,20 +567,14 @@ function ins(tag) {
     ta.focus();
 }
 </script>
-""", height=40)
+""", height=36)
 
-        # ── 입력 예시 ──
-        with st.expander("📄 입력 예시 보기"):
-            for i, ex in enumerate(EXAMPLES):
-                st.markdown(f"""
-<div style="font-size:0.78rem;font-weight:700;color:#60a5fa;margin-bottom:4px;">{ex['title']}</div>
-<div style="background:#0d1324;border:1px solid #1e3a6e;border-radius:8px;
-            padding:10px 14px;font-size:0.85rem;line-height:1.7;color:#cbd5e1;margin-bottom:6px;">
-{ex['text']}
-</div>""", unsafe_allow_html=True)
-                if st.button("이 예시 사용하기", key=f"ex_{i}"):
-                    st.session_state["_load_example"] = ex["text"]
-                    st.rerun()
+        text_input = st.text_area(
+            label="원고",
+            label_visibility="collapsed",
+            height=280,
+            key="text_input",
+        )
 
         parse_btn = st.button("🔍 텍스트 분석", type="primary")
 
