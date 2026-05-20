@@ -527,15 +527,27 @@ with tab_main:
         if "text_input" not in st.session_state:
             st.session_state["text_input"] = DEFAULT_TEXT
 
-        st.markdown('<div class="ctrl-label">📝 원고 입력 — 직접인용은 "큰따옴표"로 감싸세요</div>',
-                    unsafe_allow_html=True)
+        st.markdown(
+            '<div class="ctrl-label" style="display:flex;justify-content:space-between;align-items:center;">'
+            '<span>📝 원고 입력 — 직접인용은 "큰따옴표"로 감싸세요</span>'
+            '<span style="color:#475569;font-size:0.68rem;font-weight:400;text-transform:none;'
+            'letter-spacing:0;">아래 내용은 입력 예시입니다</span>'
+            '</div>',
+            unsafe_allow_html=True)
 
-        # ── 태그 삽입 버튼 (항상 표시) ──
+        text_input = st.text_area(
+            label="원고",
+            label_visibility="collapsed",
+            height=280,
+            key="text_input",
+        )
+
+        # ── 태그 삽입 버튼 (항상 표시, 커서 위치 추적) ──
         components.html("""
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 body { background:transparent; }
-.row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:2px 0 4px; }
+.row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:3px 0; }
 .lbl { color:#64748b; font-size:0.68rem; text-transform:uppercase;
        letter-spacing:0.8px; font-family:Inter,sans-serif; white-space:nowrap; }
 .item { display:flex; align-items:center; gap:4px; }
@@ -552,29 +564,30 @@ body { background:transparent; }
   <div class="item"><span class="tag">&lt;sigh&gt;(한숨)</span><button class="btn" onclick="ins('&lt;sigh&gt;')">+</button></div>
 </div>
 <script>
+var savedS = 0, savedE = 0;
+(function setup() {
+    var ta = window.parent.document.querySelector('textarea');
+    if (!ta) { setTimeout(setup, 200); return; }
+    function save() { savedS = ta.selectionStart; savedE = ta.selectionEnd; }
+    ta.addEventListener('keyup',   save);
+    ta.addEventListener('mouseup', save);
+    ta.addEventListener('blur',    save);
+})();
 function ins(tag) {
-    var doc = window.parent.document;
-    var ta  = doc.querySelector('textarea');
+    var ta = window.parent.document.querySelector('textarea');
     if (!ta) return;
-    ta.focus();
-    var s = ta.selectionStart, e = ta.selectionEnd;
+    var s = savedS, e = savedE;
     var nv = ta.value.slice(0, s) + tag + ta.value.slice(e);
     var setter = Object.getOwnPropertyDescriptor(
         window.parent.HTMLTextAreaElement.prototype, 'value').set;
     setter.call(ta, nv);
     ta.dispatchEvent(new window.parent.Event('input', { bubbles:true }));
-    ta.selectionStart = ta.selectionEnd = s + tag.length;
+    savedS = savedE = s + tag.length;
     ta.focus();
+    ta.selectionStart = ta.selectionEnd = savedS;
 }
 </script>
 """, height=36)
-
-        text_input = st.text_area(
-            label="원고",
-            label_visibility="collapsed",
-            height=280,
-            key="text_input",
-        )
 
         parse_btn = st.button("🔍 텍스트 분석", type="primary")
 
