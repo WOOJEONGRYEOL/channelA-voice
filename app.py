@@ -392,7 +392,7 @@ components.html("""
 st.markdown("""
 <div class="studio-header">
     <div class="studio-logo">🎙️ &nbsp; 📻 &nbsp; 🎚️</div>
-    <div class="studio-title">채널A AI 싱크 박스</div>
+    <div class="studio-title">채널A AI 싱크 박스 (Text-To-Sound)</div>
     <div class="studio-sub">Powered by Supertonic TTS · On-Device AI</div>
     <div class="waveform-bar">
         <span></span><span></span><span></span><span></span><span></span>
