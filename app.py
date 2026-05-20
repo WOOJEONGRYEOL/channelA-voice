@@ -502,9 +502,9 @@ def to_wav_bytes(parts: list[np.ndarray], gap_sec: float) -> bytes:
 
 # ── 기본 입력 텍스트 (예시 3개 미리 채움) ────────────────────────────────────
 DEFAULT_TEXT = (
-    '"저는 그날 오후 7시부터 줄곧 집에 있었고 아무도 만나지 않았습니다"\n\n'
-    '60대 이모씨는 "연기 냄새에 잠을 깼는데 복도가 이미 불길에 휩싸여 있었습니다"라고 당시 상황을 전했습니다.\n\n'
-    '서래는 "처음부터 좋았습니다. <laugh> 날 책임질 형사가 <breath> 품위 있어서요."라고 말했고, '
+    '예시1\n"저는 그날 오후 7시부터 줄곧 집에 있었고 아무도 만나지 않았습니다"\n\n'
+    '예시2\n60대 이모씨는 "연기 냄새에 잠을 깼는데 복도가 이미 불길에 휩싸여 있었습니다"라고 당시 상황을 전했습니다.\n\n'
+    '예시3\n서래는 "처음부터 좋았습니다. <laugh> 날 책임질 형사가 <breath> 품위 있어서요."라고 말했고, '
     '이에 대해 해준은 "경찰치고는 품위 있다 이건가요? <sigh> 한국인치고는? 남자치고는?"이라고 응수했다.'
 )
 
@@ -535,14 +535,7 @@ with tab_main:
             '</div>',
             unsafe_allow_html=True)
 
-        text_input = st.text_area(
-            label="원고",
-            label_visibility="collapsed",
-            height=280,
-            key="text_input",
-        )
-
-        # ── 태그 삽입 버튼 (항상 표시, 커서 위치 추적) ──
+        # ── 태그 삽입 버튼 (텍스트창 위, 항상 표시, 커서 위치 추적) ──
         components.html("""
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
@@ -588,6 +581,13 @@ function ins(tag) {
 }
 </script>
 """, height=36)
+
+        text_input = st.text_area(
+            label="원고",
+            label_visibility="collapsed",
+            height=280,
+            key="text_input",
+        )
 
         parse_btn = st.button("🔍 텍스트 분석", type="primary")
 
@@ -869,9 +869,7 @@ with tab_guide:
     💡 입력 예시
   </div>
   <p>
-    검사는 <span class="guide-code">"피고인이 사건 당일 현장에 있었다는 사실이 CCTV로 확인됐습니다"</span>라고 주장했습니다.
-    이에 피고인 측 변호인은 <span class="guide-code">"영상 속 인물이 제 의뢰인이라고 단정할 수 없습니다 &lt;sigh&gt;"</span>라고 반박했으며,
-    재판장은 다음 기일을 오는 6월로 지정했습니다.
+    60대 이모씨는 <span class="guide-code">"연기 냄새에 잠을 깼는데 복도가 이미 불길에 휩싸여 있었습니다"</span>라고 당시 상황을 전했습니다.
   </p>
 </div>
 """, unsafe_allow_html=True)
