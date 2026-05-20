@@ -500,6 +500,25 @@ def to_wav_bytes(parts: list[np.ndarray], gap_sec: float) -> bytes:
     return buf.getvalue()
 
 
+# ── 입력 예시 ─────────────────────────────────────────────────────────────────
+EXAMPLES = [
+    {
+        "title": "① 범죄 진술 — 피의자 직접인용",
+        "text": '피의자 박모씨는 경찰 조사에서 "저는 그날 오후 7시부터 줄곧 집에 있었고 아무도 만나지 않았습니다"라고 진술했습니다.',
+    },
+    {
+        "title": "② 나레이션 + 목격자 직접인용",
+        "text": '60대 이모씨는 "연기 냄새에 잠을 깼는데 복도가 이미 불길에 휩싸여 있었습니다"라고 당시 상황을 전했습니다.',
+    },
+    {
+        "title": "③ 두 인물 직접인용 + 감정 태그",
+        "text": (
+            '서래는 "처음부터 좋았습니다. <laugh> 날 책임질 형사가 <breath> 품위 있어서요."라고 말했고, '
+            '이에 대해 해준은 "경찰치고는 품위 있다 이건가요? <sigh> 한국인치고는? 남자치고는?"이라고 응수했다.'
+        ),
+    },
+]
+
 # ── Tabs ──────────────────────────────────────────────────────────────────────
 tab_main, tab_guide, tab_info = st.tabs([
     "🎙️  음성 생성",
@@ -515,15 +534,74 @@ with tab_main:
     col_left, col_right = st.columns([3, 1], gap="large")
 
     with col_left:
+        # 예시 로드 요청 처리 (버튼 클릭 → rerun 전에 세션 반영)
+        if st.session_state.get("_load_example"):
+            st.session_state["text_input"] = st.session_state.pop("_load_example")
+
         st.markdown('<div class="ctrl-label">📝 원고 입력 — 직접인용은 "큰따옴표"로 감싸세요</div>',
                     unsafe_allow_html=True)
         text_input = st.text_area(
             label="원고",
             label_visibility="collapsed",
-            placeholder='예: 검사는 "피고인이 현장에 있었다"고 주장했으며, 피고인은 "저는 그날 집에 있었습니다"라고 반박했습니다.',
-            height=140,
+            placeholder=(
+                '직접인용은 "큰따옴표"로 감싸주세요.\n'
+                '아래 예시 보기에서 샘플 문장을 불러올 수 있습니다.\n\n'
+                '예) 검사는 "피고인이 현장에 있었다"고 주장했으며,\n'
+                '피고인은 "저는 그날 집에 있었습니다"라고 반박했습니다.'
+            ),
+            height=160,
             key="text_input",
         )
+
+        # ── 태그 삽입 버튼 (JavaScript로 커서 위치에 삽입) ──
+        components.html("""
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:transparent; }
+.wrap { display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding:3px 0; }
+.lbl  { color:#64748b; font-size:0.68rem; text-transform:uppercase;
+         letter-spacing:0.8px; font-family:Inter,sans-serif; white-space:nowrap; }
+.btn  { background:#1a1040; border:1px solid #4c1d95; color:#c4b5fd;
+         padding:4px 11px; border-radius:6px; font-family:'Courier New',monospace;
+         font-size:0.8rem; cursor:pointer; transition:background 0.15s; white-space:nowrap; }
+.btn:hover { background:#2d1b69; color:#e9d5ff; }
+</style>
+<div class="wrap">
+  <span class="lbl">태그 삽입</span>
+  <button class="btn" onclick="ins('&lt;laugh&gt;')">😄 laugh</button>
+  <button class="btn" onclick="ins('&lt;breath&gt;')">💨 breath</button>
+  <button class="btn" onclick="ins('&lt;sigh&gt;')">😮‍💨 sigh</button>
+</div>
+<script>
+function ins(tag) {
+    var doc = window.parent.document;
+    var ta  = doc.querySelector('textarea');
+    if (!ta) return;
+    ta.focus();
+    var s = ta.selectionStart, e = ta.selectionEnd;
+    var nv = ta.value.slice(0, s) + tag + ta.value.slice(e);
+    var setter = Object.getOwnPropertyDescriptor(
+        window.parent.HTMLTextAreaElement.prototype, 'value').set;
+    setter.call(ta, nv);
+    ta.dispatchEvent(new window.parent.Event('input', { bubbles:true }));
+    ta.selectionStart = ta.selectionEnd = s + tag.length;
+    ta.focus();
+}
+</script>
+""", height=38)
+
+        # ── 입력 예시 ──
+        with st.expander("📄 입력 예시 보기"):
+            for i, ex in enumerate(EXAMPLES):
+                st.markdown(f"""
+<div style="font-size:0.78rem;font-weight:700;color:#60a5fa;margin-bottom:4px;">{ex['title']}</div>
+<div style="background:#0d1324;border:1px solid #1e3a6e;border-radius:8px;
+            padding:10px 14px;font-size:0.85rem;line-height:1.7;color:#cbd5e1;margin-bottom:6px;">
+{ex['text']}
+</div>""", unsafe_allow_html=True)
+                if st.button("이 예시 사용하기", key=f"ex_{i}"):
+                    st.session_state["_load_example"] = ex["text"]
+                    st.rerun()
 
         parse_btn = st.button("🔍 텍스트 분석", type="primary")
 
