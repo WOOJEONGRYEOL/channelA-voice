@@ -42,7 +42,7 @@ header[data-testid="stHeader"] { background: transparent; }
     margin: 0; letter-spacing: -0.5px;
 }
 .studio-sub {
-    color: #94a3b8; font-size: 0.8rem; margin-top: 5px;
+    color: #aabdcf; font-size: 0.85rem; margin-top: 5px;
     letter-spacing: 1.2px; text-transform: uppercase;
 }
 .waveform-bar {
@@ -91,7 +91,7 @@ header[data-testid="stHeader"] { background: transparent; }
 
 /* ─── Segment text blocks ─── */
 .seg-header {
-    font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+    font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
     letter-spacing: 1px; margin-bottom: 6px;
     display: flex; align-items: center; gap: 6px;
 }
@@ -109,8 +109,8 @@ header[data-testid="stHeader"] { background: transparent; }
 
 /* ─── Control labels ─── */
 .ctrl-label {
-    font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
-    letter-spacing: 0.8px; color: #94a3b8; margin-bottom: 3px;
+    font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.8px; color: #aabdcf; margin-bottom: 3px;
 }
 
 /* ─── Global settings panel ─── */
@@ -127,7 +127,7 @@ header[data-testid="stHeader"] { background: transparent; }
     border-radius: 10px; padding: 12px 14px; margin-top: 14px;
 }
 .tag-ref h5 {
-    color: #a78bfa; font-size: 0.75rem; text-transform: uppercase;
+    color: #a78bfa; font-size: 0.82rem; text-transform: uppercase;
     letter-spacing: 0.5px; margin: 0 0 8px 0;
 }
 .tag-pill {
@@ -137,7 +137,7 @@ header[data-testid="stHeader"] { background: transparent; }
     font-family: 'Courier New', monospace; font-size: 0.8rem;
     margin: 2px 4px 2px 0;
 }
-.tag-meaning { color: #94a3b8; font-size: 0.75rem; }
+.tag-meaning { color: #aabdcf; font-size: 0.82rem; }
 
 /* ─── Download button ─── */
 .dl-btn-wrap .stDownloadButton > button {
@@ -271,7 +271,7 @@ audio { border-radius: 10px; width: 100%; }
 .info-card p, .info-card li { color: #cbd5e1; font-size: 0.88rem; line-height: 1.7; }
 .badge {
     display: inline-block; padding: 4px 13px; border-radius: 20px;
-    font-size: 0.76rem; font-weight: 700; margin: 3px 3px;
+    font-size: 0.83rem; font-weight: 700; margin: 3px 3px;
 }
 .badge-blue   { background: #172554; color: #60a5fa; border: 1px solid #1e40af; }
 .badge-green  { background: #052e16; color: #34d399; border: 1px solid #065f46; }
@@ -284,11 +284,11 @@ audio { border-radius: 10px; width: 100%; }
     padding: 16px 10px; text-align: center;
 }
 .metric-val { font-size: 1.7rem; font-weight: 800; color: #60a5fa; line-height: 1.1; }
-.metric-lbl { font-size: 0.68rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+.metric-lbl { font-size: 0.76rem; color: #aabdcf; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
 .arch-item  { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
 .arch-icon  { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
 .arch-name  { color: #f1f5f9; font-weight: 600; font-size: 0.88rem; }
-.arch-desc  { color: #94a3b8; font-size: 0.8rem; margin-top: 2px; }
+.arch-desc  { color: #aabdcf; font-size: 0.86rem; margin-top: 2px; }
 .pipeline-row {
     display: flex; align-items: center; gap: 6px;
     flex-wrap: wrap; margin: 14px 0;
@@ -306,7 +306,7 @@ audio { border-radius: 10px; width: 100%; }
     .studio-header   { padding: 16px 16px 12px !important; }
     .studio-logo     { font-size: 1.6rem !important; }
     .studio-title    { font-size: 1.2rem !important; }
-    .studio-sub      { font-size: 0.7rem !important; }
+    .studio-sub      { font-size: 0.76rem !important; }
     .waveform-bar    { width: 140px !important; }
 
     /* Stack columns vertically */
@@ -364,7 +364,7 @@ hr { border-color: #1e3a6e !important; margin: 16px 0 !important; }
 /* ─── Slider 값 텍스트 ─── */
 [data-testid="stTickBarMin"], [data-testid="stTickBarMax"],
 [data-testid="stSliderThumbValue"] {
-    color: #94a3b8 !important;
+    color: #aabdcf !important;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -530,7 +530,7 @@ with tab_main:
         st.markdown(
             '<div class="ctrl-label" style="display:flex;justify-content:space-between;align-items:center;">'
             '<span>📝 원고 입력 — 직접인용은 "큰따옴표"로 감싸세요</span>'
-            '<span style="color:#475569;font-size:0.68rem;font-weight:400;text-transform:none;'
+            '<span style="color:#7b93a8;font-size:0.76rem;font-weight:400;text-transform:none;'
             'letter-spacing:0;">아래 내용은 입력 예시입니다</span>'
             '</div>',
             unsafe_allow_html=True)
@@ -541,7 +541,7 @@ with tab_main:
 * { margin:0; padding:0; box-sizing:border-box; }
 body { background:transparent; }
 .row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:3px 0; }
-.lbl { color:#64748b; font-size:0.68rem; text-transform:uppercase;
+.lbl { color:#8099b0; font-size:0.76rem; text-transform:uppercase;
        letter-spacing:0.8px; font-family:Inter,sans-serif; white-space:nowrap; }
 .item { display:flex; align-items:center; gap:4px; }
 .tag  { color:#c4b5fd; font-family:'Courier New',monospace; font-size:0.8rem; white-space:nowrap; }
@@ -671,12 +671,12 @@ function ins(tag) {
                     if is_q:
                         st.markdown("""
 <div style="margin-top:6px;">
-    <span style="color:#94a3b8;font-size:0.74rem;text-transform:uppercase;letter-spacing:0.5px;">표현 태그</span>
+    <span style="color:#aabdcf;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.5px;">표현 태그</span>
     &nbsp;
     <span class="tag-pill">&lt;laugh&gt;</span><span class="tag-meaning">웃음</span>&nbsp;
     <span class="tag-pill">&lt;breath&gt;</span><span class="tag-meaning">숨소리</span>&nbsp;
     <span class="tag-pill">&lt;sigh&gt;</span><span class="tag-meaning">한숨</span>
-    <span style="color:#94a3b8;font-size:0.74rem;"> — 텍스트 안에 직접 삽입</span>
+    <span style="color:#aabdcf;font-size:0.8rem;"> — 텍스트 안에 직접 삽입</span>
 </div>""", unsafe_allow_html=True)
 
     # ── 우측 패널 ─────────────────────────────────────────────────────
@@ -920,7 +920,7 @@ with tab_info:
             <div class="metric-lbl">샘플레이트 (Hz)</div>
         </div>
     </div>
-    <p style="color:#94a3b8;font-size:0.8rem;margin:0;">* M4 Pro CPU 기준 · GPU 불필요 · 완전 오프라인 동작</p>
+    <p style="color:#aabdcf;font-size:0.85rem;margin:0;">* M4 Pro CPU 기준 · GPU 불필요 · 완전 오프라인 동작</p>
 </div>
 
 <div class="info-card">
@@ -928,13 +928,13 @@ with tab_info:
     <div class="pipeline-row">
         <div class="pipe-box">텍스트 입력</div>
         <div class="pipe-arrow">→</div>
-        <div class="pipe-box">Text Encoder<br><span style="color:#94a3b8;font-size:0.72rem;">ConvNeXt</span></div>
+        <div class="pipe-box">Text Encoder<br><span style="color:#aabdcf;font-size:0.78rem;">ConvNeXt</span></div>
         <div class="pipe-arrow">→</div>
-        <div class="pipe-box">Latent Denoiser<br><span style="color:#94a3b8;font-size:0.72rem;">Flow-matching</span></div>
+        <div class="pipe-box">Latent Denoiser<br><span style="color:#aabdcf;font-size:0.78rem;">Flow-matching</span></div>
         <div class="pipe-arrow">→</div>
         <div class="pipe-box">Duration Predictor</div>
         <div class="pipe-arrow">→</div>
-        <div class="pipe-box">Voice Decoder<br><span style="color:#94a3b8;font-size:0.72rem;">Vocoder</span></div>
+        <div class="pipe-box">Voice Decoder<br><span style="color:#aabdcf;font-size:0.78rem;">Vocoder</span></div>
         <div class="pipe-arrow">→</div>
         <div class="pipe-box">WAV 출력</div>
     </div>
@@ -1031,7 +1031,7 @@ with tab_info:
 
 # ── Footer ────────────────────────────────────────────────────────────────────
 st.markdown("""
-<div style="text-align:center; color:#94a3b8; font-size:0.8rem;
+<div style="text-align:center; color:#aabdcf; font-size:0.85rem;
             padding:20px 0 8px; border-top:1px solid #1e3a6e; margin-top:24px;">
     수정·보완·개선 문의는 지니어스 메일
     <a href="mailto:passio@" style="color:#60a5fa; text-decoration:none;">passio@</a>
