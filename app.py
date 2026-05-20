@@ -504,7 +504,7 @@ def to_wav_bytes(parts: list[np.ndarray], gap_sec: float) -> bytes:
 EXAMPLES = [
     {
         "title": "① 범죄 진술 — 피의자 직접인용",
-        "text": '피의자 박모씨는 경찰 조사에서 "저는 그날 오후 7시부터 줄곧 집에 있었고 아무도 만나지 않았습니다"라고 진술했습니다.',
+        "text": '"저는 그날 오후 7시부터 줄곧 집에 있었고 아무도 만나지 않았습니다"',
     },
     {
         "title": "② 나레이션 + 목격자 직접인용",
@@ -558,21 +558,37 @@ with tab_main:
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 body { background:transparent; }
-.wrap { display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding:3px 0; }
-.lbl  { color:#64748b; font-size:0.68rem; text-transform:uppercase;
-         letter-spacing:0.8px; font-family:Inter,sans-serif; white-space:nowrap; }
-.btn  { background:#1a1040; border:1px solid #4c1d95; color:#c4b5fd;
-         padding:4px 11px; border-radius:6px; font-family:'Courier New',monospace;
-         font-size:0.8rem; cursor:pointer; transition:background 0.15s; white-space:nowrap; }
-.btn:hover { background:#2d1b69; color:#e9d5ff; }
+.row  { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:3px 0; }
+.toggle {
+    background:#0f172a; border:1px solid #334155; color:#94a3b8;
+    padding:4px 12px; border-radius:6px; font-size:0.8rem;
+    font-family:Inter,sans-serif; cursor:pointer; transition:all 0.15s;
+}
+.toggle:hover { border-color:#60a5fa; color:#60a5fa; }
+.tags { display:none; align-items:center; gap:6px; flex-wrap:wrap; }
+.tags.open { display:flex; }
+.tag-row { display:flex; align-items:center; gap:4px; }
+.tag-lbl { color:#c4b5fd; font-family:'Courier New',monospace; font-size:0.8rem; white-space:nowrap; }
+.add-btn {
+    background:#1a1040; border:1px solid #4c1d95; color:#c4b5fd;
+    padding:2px 9px; border-radius:5px; font-size:0.78rem;
+    font-family:Inter,sans-serif; cursor:pointer; transition:background 0.15s;
+}
+.add-btn:hover { background:#2d1b69; color:#e9d5ff; }
 </style>
-<div class="wrap">
-  <span class="lbl">태그 삽입</span>
-  <button class="btn" onclick="ins('&lt;laugh&gt;')">😄 laugh</button>
-  <button class="btn" onclick="ins('&lt;breath&gt;')">💨 breath</button>
-  <button class="btn" onclick="ins('&lt;sigh&gt;')">😮‍💨 sigh</button>
+<div class="row">
+  <button class="toggle" onclick="toggle()">감정 추가 ▾</button>
+  <div class="tags" id="tags">
+    <div class="tag-row"><span class="tag-lbl">&lt;laugh&gt;(웃음)</span><button class="add-btn" onclick="ins('&lt;laugh&gt;')">추가</button></div>
+    <div class="tag-row"><span class="tag-lbl">&lt;breath&gt;(호흡)</span><button class="add-btn" onclick="ins('&lt;breath&gt;')">추가</button></div>
+    <div class="tag-row"><span class="tag-lbl">&lt;sigh&gt;(한숨)</span><button class="add-btn" onclick="ins('&lt;sigh&gt;')">추가</button></div>
+  </div>
 </div>
 <script>
+function toggle() {
+    var t = document.getElementById('tags');
+    t.classList.toggle('open');
+}
 function ins(tag) {
     var doc = window.parent.document;
     var ta  = doc.querySelector('textarea');
@@ -588,7 +604,7 @@ function ins(tag) {
     ta.focus();
 }
 </script>
-""", height=38)
+""", height=40)
 
         # ── 입력 예시 ──
         with st.expander("📄 입력 예시 보기"):
