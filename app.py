@@ -17,323 +17,354 @@ st.set_page_config(
 # ── Global CSS ────────────────────────────────────────────────────────────────
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-
-:root {
-    --bg:       #080d18;
-    --surf:     #0e1929;
-    --surf2:    #121f30;
-    --bdr:      #1c2d42;
-    --bdr2:     #243447;
-    --acc:      #2563eb;
-    --acc-h:    #1d4ed8;
-    --t1:       #f0f4f8;
-    --t2:       #7d95aa;
-    --t3:       #3f5467;
-    --green:    #22c55e;
-    --blue:     #3b82f6;
-}
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
 
 html, body, .stApp {
-    background: var(--bg) !important;
-    color: var(--t1);
-    font-family: 'Inter', system-ui, sans-serif;
+    background: linear-gradient(160deg, #080c18 0%, #0d1324 70%, #111827 100%) !important;
+    color: #f1f5f9;
+    font-family: 'Inter', sans-serif;
 }
-.block-container { padding-top: 0 !important; max-width: 1200px; }
+.block-container { padding-top: 0 !important; max-width: 1280px; }
 header[data-testid="stHeader"] { background: transparent; }
 
-/* ── Header ── */
+/* ─── Studio Header ─── */
 .studio-header {
-    background: var(--surf);
-    border-bottom: 1px solid var(--bdr);
-    padding: 18px 32px;
-    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(90deg, #050812, #0d1f45 50%, #050812);
+    border-bottom: 1px solid #1e3a6e;
+    padding: 24px 40px 18px;
+    text-align: center;
 }
-.studio-brand {}
-.studio-channel {
-    font-size: 0.6rem; font-weight: 700; letter-spacing: 3px;
-    text-transform: uppercase; color: var(--acc); margin-bottom: 5px;
-}
+.studio-logo { font-size: 2.2rem; letter-spacing: 3px; margin-bottom: 4px; }
 .studio-title {
-    font-size: 1.3rem; font-weight: 700; color: var(--t1);
-    letter-spacing: -0.3px; margin: 0; line-height: 1.2;
+    font-size: 1.75rem; font-weight: 800;
+    background: linear-gradient(90deg, #60a5fa 0%, #a78bfa 50%, #34d399 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin: 0; letter-spacing: -0.5px;
 }
 .studio-sub {
-    font-size: 0.65rem; color: var(--t3);
-    letter-spacing: 1.2px; text-transform: uppercase; margin-top: 5px;
+    color: #94a3b8; font-size: 0.8rem; margin-top: 5px;
+    letter-spacing: 1.2px; text-transform: uppercase;
 }
-.studio-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-.on-air {
-    display: flex; align-items: center; gap: 5px;
-    font-size: 0.6rem; font-weight: 700; letter-spacing: 2px;
-    text-transform: uppercase; color: var(--t3);
-}
-.on-air-dot {
-    width: 6px; height: 6px; border-radius: 50%; background: #ef4444;
-    animation: blink 1.4s ease-in-out infinite;
-}
-@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.15} }
 .waveform-bar {
-    display: flex; align-items: flex-end; gap: 2px; height: 18px;
+    display: flex; justify-content: center; align-items: flex-end;
+    gap: 3px; height: 28px; margin: 10px auto 0; width: 200px;
 }
 .waveform-bar span {
-    display: inline-block; width: 3px; border-radius: 1px;
-    background: var(--acc); animation: wave 1.4s ease-in-out infinite;
+    display: inline-block; width: 5px; border-radius: 3px 3px 0 0;
+    background: linear-gradient(180deg, #60a5fa, #a78bfa);
+    opacity: 0.6; animation: wave 1.4s ease-in-out infinite;
 }
-.waveform-bar span:nth-child(1)  { height: 7px;  animation-delay:0.0s; }
-.waveform-bar span:nth-child(2)  { height: 13px; animation-delay:0.1s; }
-.waveform-bar span:nth-child(3)  { height: 18px; animation-delay:0.2s; }
-.waveform-bar span:nth-child(4)  { height: 10px; animation-delay:0.3s; }
-.waveform-bar span:nth-child(5)  { height: 16px; animation-delay:0.4s; }
-.waveform-bar span:nth-child(6)  { height: 8px;  animation-delay:0.5s; }
-.waveform-bar span:nth-child(7)  { height: 14px; animation-delay:0.6s; }
+.waveform-bar span:nth-child(1)  { height: 10px; animation-delay: 0.0s; }
+.waveform-bar span:nth-child(2)  { height: 18px; animation-delay: 0.1s; }
+.waveform-bar span:nth-child(3)  { height: 26px; animation-delay: 0.2s; }
+.waveform-bar span:nth-child(4)  { height: 16px; animation-delay: 0.3s; }
+.waveform-bar span:nth-child(5)  { height: 28px; animation-delay: 0.4s; }
+.waveform-bar span:nth-child(6)  { height: 22px; animation-delay: 0.5s; }
+.waveform-bar span:nth-child(7)  { height: 28px; animation-delay: 0.6s; }
+.waveform-bar span:nth-child(8)  { height: 18px; animation-delay: 0.7s; }
+.waveform-bar span:nth-child(9)  { height: 24px; animation-delay: 0.8s; }
+.waveform-bar span:nth-child(10) { height: 12px; animation-delay: 0.9s; }
+.waveform-bar span:nth-child(11) { height: 20px; animation-delay: 1.0s; }
+.waveform-bar span:nth-child(12) { height: 14px; animation-delay: 1.1s; }
+.waveform-bar span:nth-child(13) { height:  8px; animation-delay: 1.2s; }
 @keyframes wave {
-    0%,100%{ transform:scaleY(1); opacity:0.35; }
-    50%    { transform:scaleY(0.3); opacity:0.8; }
+    0%, 100% { transform: scaleY(1); opacity: 0.6; }
+    50%       { transform: scaleY(0.4); opacity: 1; }
 }
 
-/* ── Tabs ── */
+/* ─── Tabs ─── */
 .stTabs [data-baseweb="tab-list"] {
-    background: var(--surf); border-bottom: 1px solid var(--bdr);
-    padding: 0 20px; gap: 0; overflow-x: auto;
+    background: #080c18; border-bottom: 1px solid #1e3a6e;
+    padding: 0 16px; gap: 0; overflow-x: auto;
 }
 .stTabs [data-baseweb="tab"] {
-    color: var(--t3); font-weight: 500; font-size: 0.75rem;
-    padding: 12px 20px; border-radius: 0;
+    color: #94a3b8; font-weight: 600; font-size: 0.88rem;
+    padding: 13px 20px; border-radius: 0;
     border-bottom: 2px solid transparent; white-space: nowrap;
-    text-transform: uppercase; letter-spacing: 1px;
 }
 .stTabs [aria-selected="true"] {
-    color: var(--t1) !important;
-    border-bottom: 2px solid var(--acc) !important;
+    color: #60a5fa !important;
+    border-bottom: 2px solid #3b82f6 !important;
     background: transparent !important;
 }
-.stTabs [data-baseweb="tab-panel"] { padding: 20px 0; }
+.stTabs [data-baseweb="tab-panel"] { padding: 20px 4px; }
 
-/* ── Segment blocks ── */
-.seg-badge {
-    display: inline-block; font-size: 0.6rem; font-weight: 700;
-    letter-spacing: 1.5px; text-transform: uppercase;
-    padding: 2px 7px; border-radius: 3px; margin-bottom: 8px;
+/* ─── Segment text blocks ─── */
+.seg-header {
+    font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1px; margin-bottom: 6px;
+    display: flex; align-items: center; gap: 6px;
 }
-.seg-badge.narration {
-    background: rgba(34,197,94,0.08); color: #4ade80;
-    border: 1px solid rgba(34,197,94,0.18);
-}
-.seg-badge.quote {
-    background: rgba(59,130,246,0.08); color: #60a5fa;
-    border: 1px solid rgba(59,130,246,0.18);
-}
+.seg-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.seg-narration-header { color: #10b981; }
+.seg-narration-header .seg-dot { background: #10b981; }
+.seg-quote-header     { color: #60a5fa; }
+.seg-quote-header     .seg-dot { background: #60a5fa; }
 .seg-text {
-    background: var(--surf2); border-radius: 5px;
-    padding: 11px 14px; font-size: 0.9rem; line-height: 1.7; margin-bottom: 12px;
+    background: #0d1324; border-radius: 8px;
+    padding: 11px 14px; font-size: 0.92rem; line-height: 1.7; margin-bottom: 12px;
 }
-.seg-text.narration { border-left: 2px solid #22c55e; color: #86efac; }
-.seg-text.quote     { border-left: 2px solid #3b82f6; color: #93c5fd; }
+.seg-text.narration { border-left: 3px solid #10b981; color: #86efac; }
+.seg-text.quote     { border-left: 3px solid #60a5fa; color: #93c5fd; font-style: italic; }
 
-/* ── Labels ── */
+/* ─── Control labels ─── */
 .ctrl-label {
-    font-size: 0.62rem; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 1px; color: var(--t3); margin-bottom: 4px;
+    font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.8px; color: #94a3b8; margin-bottom: 3px;
 }
 
-/* ── Right panel ── */
+/* ─── Global settings panel ─── */
 .global-panel {
-    background: var(--surf); border: 1px solid var(--bdr);
-    border-radius: 7px; padding: 18px;
+    background: linear-gradient(135deg, #0d1f40, #111827);
+    border: 1px solid #1e3a6e; border-radius: 14px; padding: 20px;
 }
 .global-panel h4 {
-    color: var(--t2); font-size: 0.62rem; text-transform: uppercase;
-    letter-spacing: 1.2px; margin: 0 0 14px 0; font-weight: 600;
-    padding-bottom: 10px; border-bottom: 1px solid var(--bdr);
+    color: #60a5fa; font-size: 0.85rem; text-transform: uppercase;
+    letter-spacing: 0.8px; margin: 0 0 14px 0;
 }
 .tag-ref {
-    background: rgba(37,99,235,0.04); border: 1px solid rgba(37,99,235,0.14);
-    border-radius: 5px; padding: 11px 13px; margin-top: 12px;
+    background: #0a0e1a; border: 1px solid #1e1040;
+    border-radius: 10px; padding: 12px 14px; margin-top: 14px;
 }
 .tag-ref h5 {
-    color: var(--t2); font-size: 0.6rem; text-transform: uppercase;
-    letter-spacing: 1px; margin: 0 0 8px 0; font-weight: 600;
+    color: #a78bfa; font-size: 0.75rem; text-transform: uppercase;
+    letter-spacing: 0.5px; margin: 0 0 8px 0;
 }
 .tag-pill {
-    display: inline-block; background: rgba(37,99,235,0.07);
-    border: 1px solid rgba(37,99,235,0.18); color: #93c5fd;
-    padding: 1px 7px; border-radius: 3px;
-    font-family: 'Courier New', monospace; font-size: 0.78rem; margin: 2px 4px 2px 0;
+    display: inline-block; background: #1a1040;
+    border: 1px solid #4c1d95; color: #c4b5fd;
+    padding: 2px 9px; border-radius: 6px;
+    font-family: 'Courier New', monospace; font-size: 0.8rem;
+    margin: 2px 4px 2px 0;
 }
-.tag-meaning { color: var(--t2); font-size: 0.74rem; }
+.tag-meaning { color: #94a3b8; font-size: 0.75rem; }
 
-/* ── Buttons ── */
-.stButton > button {
-    background: var(--acc) !important; color: #fff !important;
-    border: none !important; border-radius: 5px !important;
-    font-weight: 600 !important; font-size: 0.83rem !important;
-    letter-spacing: 0.3px !important; transition: background 0.15s !important;
-    min-height: 40px !important;
-}
-.stButton > button:hover { background: var(--acc-h) !important; opacity: 1 !important; }
+/* ─── Download button ─── */
 .dl-btn-wrap .stDownloadButton > button {
-    background: #15803d !important; color: #fff !important;
-    font-size: 0.83rem !important; font-weight: 600 !important;
-    border-radius: 5px !important; padding: 10px 16px !important;
-    border: none !important; min-height: 40px !important;
+    background: linear-gradient(90deg, #065f46, #047857) !important;
+    color: #fff !important; font-size: 1rem !important;
+    font-weight: 700 !important; border-radius: 12px !important;
+    padding: 14px 20px !important; border: none !important;
+    letter-spacing: 0.3px !important;
 }
-.dl-btn-wrap .stDownloadButton > button:hover { background: #166534 !important; opacity: 1 !important; }
+.dl-btn-wrap .stDownloadButton > button:hover { opacity: 0.88 !important; }
 
-/* ── Selectbox ── */
-.stSelectbox > div, .stSelectbox > div > div,
-div[data-baseweb="select"], div[data-baseweb="select"] > div,
-div[data-baseweb="select"] > div > div {
-    background-color: var(--surf2) !important; color: var(--t1) !important;
+/* ─── Buttons ─── */
+.stButton > button {
+    background: linear-gradient(90deg, #1d4ed8, #7c3aed) !important;
+    color: white !important; border: none !important;
+    border-radius: 10px !important; font-weight: 700 !important;
+    letter-spacing: 0.3px !important; transition: opacity 0.2s !important;
 }
+.stButton > button:hover { opacity: 0.85 !important; }
+
+/* ─── Selectbox: 닫힌 상태 + 열린 상태 모두 강제 ─── */
+/* 컨테이너 배경 */
+.stSelectbox > div,
+.stSelectbox > div > div,
+div[data-baseweb="select"],
+div[data-baseweb="select"] > div,
+div[data-baseweb="select"] > div > div {
+    background-color: #131929 !important;
+    color: #e2e8f0 !important;
+}
+/* 선택된 값 텍스트 */
 div[data-baseweb="select"] [data-baseweb="selected-option"],
 div[data-baseweb="select"] [data-baseweb="selected-option"] span,
 div[data-baseweb="select"] input,
 div[data-baseweb="select"] > div > div > div,
 div[data-baseweb="select"] > div > div > div > div,
 div[data-baseweb="select"] > div > div > div span {
-    color: var(--t1) !important; background-color: var(--surf2) !important;
+    color: #e2e8f0 !important;
+    background-color: #131929 !important;
 }
+/* 테두리 */
 div[data-baseweb="select"] > div {
-    border: 1px solid var(--bdr) !important; border-radius: 5px !important;
+    border: 1px solid #1e3a6e !important;
+    border-radius: 8px !important;
 }
 div[data-baseweb="select"] > div:focus-within {
-    border-color: var(--acc) !important;
-    box-shadow: 0 0 0 2px rgba(37,99,235,0.15) !important;
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.2) !important;
 }
-div[data-baseweb="select"] svg { fill: var(--t3) !important; }
-ul[data-baseweb="menu"], ul[data-baseweb="menu"] li,
-div[data-baseweb="popover"], div[data-baseweb="popover"] > div {
-    background-color: var(--surf2) !important; color: var(--t1) !important;
+/* 화살표 아이콘 */
+div[data-baseweb="select"] svg { fill: #64748b !important; }
+/* 드롭다운 열린 목록 */
+ul[data-baseweb="menu"],
+ul[data-baseweb="menu"] li,
+div[data-baseweb="popover"],
+div[data-baseweb="popover"] > div {
+    background-color: #131929 !important;
+    color: #e2e8f0 !important;
 }
-ul[data-baseweb="menu"] li { border-bottom: 1px solid var(--bdr) !important; }
-ul[data-baseweb="menu"] li:hover, ul[data-baseweb="menu"] [aria-selected="true"] {
-    background-color: var(--surf) !important;
+ul[data-baseweb="menu"] li { border-bottom: 1px solid #1a2540 !important; }
+ul[data-baseweb="menu"] li:hover,
+ul[data-baseweb="menu"] [aria-selected="true"] {
+    background-color: #1e3a6e !important;
 }
-ul[data-baseweb="menu"] li span, ul[data-baseweb="menu"] li div { color: var(--t1) !important; }
+ul[data-baseweb="menu"] li span,
+ul[data-baseweb="menu"] li div {
+    color: #e2e8f0 !important;
+}
 
-/* ── Textarea ── */
+/* ─── Text area ─── */
 .stTextArea textarea {
-    background: var(--surf2) !important; color: var(--t1) !important;
-    border: 1px solid var(--bdr) !important; border-radius: 5px !important;
-    font-size: 0.9rem !important; line-height: 1.65 !important;
-    font-family: 'Inter', sans-serif !important;
+    background: #0d1324 !important; color: #e2e8f0 !important;
+    border: 1px solid #1e3a6e !important; border-radius: 10px !important;
+    font-size: 0.95rem !important;
 }
 .stTextArea textarea:focus {
-    border-color: var(--acc) !important;
-    box-shadow: 0 0 0 2px rgba(37,99,235,0.15) !important;
+    border-color: #3b82f6 !important;
+    box-shadow: 0 0 0 2px rgba(59,130,246,0.2) !important;
 }
 
-/* ── Guide cards ── */
+/* ─── Success/info ─── */
+div[data-testid="stAlert"] { border-radius: 10px !important; }
+
+/* ─── Audio ─── */
+audio { border-radius: 10px; width: 100%; }
+
+/* ─── Guide: simple cards ─── */
 .guide-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 10px; margin-bottom: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px; margin-bottom: 20px;
 }
 .guide-card {
-    background: var(--surf); border: 1px solid var(--bdr);
-    border-radius: 6px; padding: 16px 18px;
+    background: linear-gradient(135deg, #111827, #1a2540);
+    border: 1px solid #1e3a6e; border-radius: 14px; padding: 18px 20px;
     display: flex; gap: 14px; align-items: flex-start;
 }
 .guide-num {
-    font-size: 0.6rem; font-weight: 700; color: var(--acc);
-    letter-spacing: 1px; flex-shrink: 0; padding-top: 3px;
-    font-family: 'Courier New', monospace; min-width: 20px;
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 0.9rem; flex-shrink: 0;
+    color: #fff;
 }
-.guide-title { font-weight: 600; color: var(--t1); font-size: 0.88rem; margin-bottom: 5px; }
-.guide-desc  { color: var(--t2); font-size: 0.81rem; line-height: 1.6; }
+.g1 { background: #3b82f6; } .g2 { background: #10b981; }
+.g3 { background: #a78bfa; } .g4 { background: #f59e0b; }
+.g5 { background: #2dd4bf; }
+.guide-title { font-weight: 700; color: #f1f5f9; font-size: 0.95rem; margin-bottom: 5px; }
+.guide-desc  { color: #cbd5e1; font-size: 0.83rem; line-height: 1.6; }
 .guide-code  {
-    display: inline-block; background: rgba(37,99,235,0.07);
-    border: 1px solid rgba(37,99,235,0.18); border-radius: 3px;
-    padding: 0 6px; font-family: monospace; font-size: 0.8rem;
-    color: #93c5fd; margin: 0 1px;
+    display: inline-block; background: #0d1324; border: 1px solid #1e3a6e;
+    border-radius: 5px; padding: 1px 7px; font-family: monospace;
+    font-size: 0.82rem; color: #93c5fd; margin: 0 1px;
 }
 .example-box {
-    background: var(--surf); border: 1px solid var(--bdr);
-    border-left: 2px solid var(--acc);
-    border-radius: 6px; padding: 14px 18px; margin-top: 4px;
+    background: #0d1324; border: 1px solid #1e3a6e; border-left: 3px solid #f59e0b;
+    border-radius: 10px; padding: 14px 18px; margin-top: 4px;
 }
-.example-box p { color: var(--t2); font-size: 0.86rem; line-height: 1.7; margin: 0; }
+.example-box p { color: #cbd5e1; font-size: 0.87rem; line-height: 1.7; margin: 0; }
 
-/* ── Info cards ── */
+/* ─── Tech info ─── */
 .info-card {
-    background: var(--surf); border: 1px solid var(--bdr);
-    border-radius: 6px; padding: 20px; margin-bottom: 10px;
+    background: linear-gradient(135deg, #111827, #1a2540);
+    border: 1px solid #1e3a6e; border-radius: 14px;
+    padding: 22px; margin-bottom: 14px;
 }
 .info-card h3 {
-    color: var(--t2); font-size: 0.62rem; text-transform: uppercase;
-    letter-spacing: 1.2px; margin: 0 0 14px 0; font-weight: 600;
-    padding-bottom: 10px; border-bottom: 1px solid var(--bdr);
+    color: #60a5fa; font-size: 0.9rem; text-transform: uppercase;
+    letter-spacing: 0.8px; margin: 0 0 14px 0;
+    padding-bottom: 10px; border-bottom: 1px solid #1e3a6e;
 }
-.info-card p, .info-card li { color: var(--t2); font-size: 0.87rem; line-height: 1.7; }
+.info-card p, .info-card li { color: #cbd5e1; font-size: 0.88rem; line-height: 1.7; }
 .badge {
-    display: inline-block; padding: 3px 10px; border-radius: 3px;
-    font-size: 0.7rem; font-weight: 600; margin: 3px;
+    display: inline-block; padding: 4px 13px; border-radius: 20px;
+    font-size: 0.76rem; font-weight: 700; margin: 3px 3px;
 }
-.badge-blue   { background: rgba(37,99,235,0.1);  color: #60a5fa; border: 1px solid rgba(37,99,235,0.2); }
-.badge-green  { background: rgba(34,197,94,0.08); color: #4ade80; border: 1px solid rgba(34,197,94,0.2); }
-.badge-purple { background: rgba(139,92,246,0.1); color: #a78bfa; border: 1px solid rgba(139,92,246,0.2); }
-.badge-amber  { background: rgba(245,158,11,0.1); color: #fbbf24; border: 1px solid rgba(245,158,11,0.2); }
-.metric-row { display: flex; gap: 8px; margin: 14px 0; flex-wrap: wrap; }
-.metric-card {
-    flex: 1; min-width: 90px; background: var(--bg);
-    border: 1px solid var(--bdr); border-radius: 5px; padding: 14px 8px; text-align: center;
+.badge-blue   { background: #172554; color: #60a5fa; border: 1px solid #1e40af; }
+.badge-green  { background: #052e16; color: #34d399; border: 1px solid #065f46; }
+.badge-purple { background: #1e1b4b; color: #a78bfa; border: 1px solid #4c1d95; }
+.badge-amber  { background: #2d1b00; color: #fbbf24; border: 1px solid #92400e; }
+.metric-row   { display: flex; gap: 10px; margin: 14px 0; flex-wrap: wrap; }
+.metric-card  {
+    flex: 1; min-width: 100px; background: #0d1324;
+    border: 1px solid #1e3a6e; border-radius: 10px;
+    padding: 16px 10px; text-align: center;
 }
-.metric-val { font-size: 1.5rem; font-weight: 700; color: var(--t1); line-height: 1.1; }
-.metric-lbl { font-size: 0.6rem; color: var(--t3); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
+.metric-val { font-size: 1.7rem; font-weight: 800; color: #60a5fa; line-height: 1.1; }
+.metric-lbl { font-size: 0.68rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 4px; }
 .arch-item  { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
-.arch-icon  { font-size: 1rem; flex-shrink: 0; margin-top: 2px; opacity: 0.7; }
-.arch-name  { color: var(--t1); font-weight: 600; font-size: 0.87rem; }
-.arch-desc  { color: var(--t2); font-size: 0.79rem; margin-top: 2px; }
-.pipeline-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin: 14px 0; }
-.pipe-box {
-    background: var(--bg); border: 1px solid var(--bdr);
-    border-radius: 4px; padding: 7px 12px;
-    font-size: 0.79rem; color: var(--t2); font-weight: 500; text-align: center;
+.arch-icon  { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+.arch-name  { color: #f1f5f9; font-weight: 600; font-size: 0.88rem; }
+.arch-desc  { color: #94a3b8; font-size: 0.8rem; margin-top: 2px; }
+.pipeline-row {
+    display: flex; align-items: center; gap: 6px;
+    flex-wrap: wrap; margin: 14px 0;
 }
-.pipe-arrow { color: var(--bdr2); font-size: 0.9rem; }
+.pipe-box {
+    background: #0d1324; border: 1px solid #1e3a6e;
+    border-radius: 8px; padding: 8px 14px;
+    font-size: 0.82rem; color: #e2e8f0; font-weight: 600; text-align: center;
+}
+.pipe-arrow { color: #1e3a6e; font-size: 1.2rem; }
 
-/* ── Expander ── */
+/* ─── Mobile responsive ─── */
+@media (max-width: 768px) {
+    .block-container { padding: 0 4px !important; }
+    .studio-header   { padding: 16px 16px 12px !important; }
+    .studio-logo     { font-size: 1.6rem !important; }
+    .studio-title    { font-size: 1.2rem !important; }
+    .studio-sub      { font-size: 0.7rem !important; }
+    .waveform-bar    { width: 140px !important; }
+
+    /* Stack columns vertically */
+    [data-testid="column"] {
+        width: 100% !important;
+        flex: 1 1 100% !important;
+        min-width: 100% !important;
+    }
+
+    .stTabs [data-baseweb="tab"] { padding: 10px 12px !important; font-size: 0.78rem !important; }
+
+    .guide-grid { grid-template-columns: 1fr !important; }
+    .metric-row { gap: 6px !important; }
+    .metric-card { min-width: 80px !important; padding: 12px 6px !important; }
+    .metric-val  { font-size: 1.3rem !important; }
+
+    .global-panel { margin-top: 16px; }
+
+    /* Expander full width */
+    .streamlit-expanderHeader { font-size: 0.85rem !important; }
+}
+
+@media (max-width: 480px) {
+    .studio-title { font-size: 1rem !important; letter-spacing: -0.3px !important; }
+    .stTabs [data-baseweb="tab"] { padding: 8px 10px !important; font-size: 0.72rem !important; }
+    .metric-val { font-size: 1.1rem !important; }
+}
+
+/* Divider */
+hr { border-color: #1e3a6e !important; margin: 16px 0 !important; }
+
+/* ─── Expander (구간 박스) 다크 처리 ─── */
 [data-testid="stExpander"] {
-    background: var(--surf) !important; border: 1px solid var(--bdr) !important; border-radius: 6px !important;
+    background: #0d1f40 !important;
+    border: 1px solid #1e3a6e !important;
+    border-radius: 10px !important;
 }
 [data-testid="stExpander"] summary,
 [data-testid="stExpander"] summary span,
 [data-testid="stExpander"] summary p {
-    color: var(--t1) !important; font-weight: 500 !important;
+    color: #f1f5f9 !important;
+    font-weight: 600 !important;
 }
-[data-testid="stExpander"] > div > div { background: transparent !important; }
-[data-testid="stExpander"] svg { color: var(--t3) !important; }
+[data-testid="stExpander"] > div > div {
+    background: transparent !important;
+}
+[data-testid="stExpander"] svg { color: #94a3b8 !important; }
 
-/* ── Widget labels ── */
-[data-testid="stWidgetLabel"] p, .stSlider label, .stSelectbox label { color: var(--t2) !important; }
+/* ─── Streamlit 위젯 라벨 밝기 ─── */
+[data-testid="stWidgetLabel"] p,
+.stSlider label, .stSelectbox label {
+    color: #cbd5e1 !important;
+}
+
+/* ─── Slider 값 텍스트 ─── */
 [data-testid="stTickBarMin"], [data-testid="stTickBarMax"],
-[data-testid="stSliderThumbValue"] { color: var(--t3) !important; }
-
-/* ── Misc ── */
-div[data-testid="stAlert"] { border-radius: 5px !important; }
-audio { border-radius: 5px; width: 100%; }
-hr { border-color: var(--bdr) !important; margin: 14px 0 !important; }
-
-/* ── Mobile ── */
-@media (max-width: 768px) {
-    .block-container { padding: 0 8px !important; }
-    .studio-header { padding: 14px 16px !important; flex-wrap: wrap; gap: 10px; }
-    .studio-title  { font-size: 1.05rem !important; }
-    .studio-meta   { flex-direction: row; align-items: center; }
-    [data-testid="column"] { width: 100% !important; flex: 1 1 100% !important; min-width: 100% !important; }
-    .stTabs [data-baseweb="tab"] { padding: 10px 14px !important; font-size: 0.7rem !important; }
-    .guide-grid  { grid-template-columns: 1fr !important; }
-    .metric-row  { gap: 5px !important; }
-    .metric-card { min-width: 72px !important; padding: 10px 5px !important; }
-    .metric-val  { font-size: 1.2rem !important; }
-    .global-panel { margin-top: 16px; }
-    .stButton > button { min-height: 48px !important; font-size: 0.9rem !important; }
-}
-@media (max-width: 480px) {
-    .studio-title { font-size: 0.95rem !important; }
-    .stTabs [data-baseweb="tab"] { padding: 9px 11px !important; font-size: 0.65rem !important; }
-    .metric-val { font-size: 1.1rem !important; }
+[data-testid="stSliderThumbValue"] {
+    color: #94a3b8 !important;
 }
 </style>
 """, unsafe_allow_html=True)
@@ -360,17 +391,13 @@ components.html("""
 # ── Header ────────────────────────────────────────────────────────────────────
 st.markdown("""
 <div class="studio-header">
-    <div class="studio-brand">
-        <div class="studio-channel">채널A</div>
-        <div class="studio-title">AI 싱크 박스 &nbsp;/&nbsp; Text-To-Sound</div>
-        <div class="studio-sub">On-Device TTS · Powered by Supertonic</div>
-    </div>
-    <div class="studio-meta">
-        <div class="on-air"><span class="on-air-dot"></span>ON AIR</div>
-        <div class="waveform-bar">
-            <span></span><span></span><span></span><span></span>
-            <span></span><span></span><span></span>
-        </div>
+    <div class="studio-logo">🎙️ &nbsp; 📻 &nbsp; 🎚️</div>
+    <div class="studio-title">채널A AI 싱크 박스 (Text-To-Sound)</div>
+    <div class="studio-sub">Powered by Supertonic TTS · On-Device AI</div>
+    <div class="waveform-bar">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span>
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -483,9 +510,9 @@ DEFAULT_TEXT = (
 
 # ── Tabs ──────────────────────────────────────────────────────────────────────
 tab_main, tab_guide, tab_info = st.tabs([
-    "음성 생성",
-    "사용 가이드",
-    "기술 사양",
+    "🎙️  음성 생성",
+    "📋  사용 가이드",
+    "⚙️  기술 사양",
 ])
 
 
@@ -562,7 +589,7 @@ function ins(tag) {
             key="text_input",
         )
 
-        parse_btn = st.button("텍스트 분석", type="primary")
+        parse_btn = st.button("🔍 텍스트 분석", type="primary")
 
         if parse_btn:
             if not text_input.strip():
@@ -602,19 +629,19 @@ function ins(tag) {
             for i, seg in enumerate(segments):
                 is_q = seg["type"] == "quote"
                 if is_q:
-                    q_n += 1; txt_cls = "quote"
-                    hdr = f'<span class="seg-badge quote">직접인용</span>'
-                    label = f"인용 {q_n}"
+                    q_n += 1; hdr_cls = "seg-quote-header"; txt_cls = "quote"
+                    hdr = f'<span class="seg-dot"></span>직접인용 {q_n}'
+                    icon = "🗣️"; label = f"인용 {q_n}"
                 else:
-                    n_n += 1; txt_cls = "narration"
-                    hdr = f'<span class="seg-badge narration">나레이션</span>'
-                    label = f"나레이션 {n_n}"
+                    n_n += 1; hdr_cls = "seg-narration-header"; txt_cls = "narration"
+                    hdr = f'<span class="seg-dot"></span>나레이션 {n_n}'
+                    icon = "📢"; label = f"나레이션 {n_n}"
 
                 preview = seg["text"][:55] + ("…" if len(seg["text"]) > 55 else "")
 
-                with st.expander(f"{label} — {preview}", expanded=True):
+                with st.expander(f"{icon} {label} — {preview}", expanded=True):
                     st.markdown(f"""
-{hdr}
+<div class="seg-header {hdr_cls}">{hdr}</div>
 <div class="seg-text {txt_cls}">{seg['text']}</div>""", unsafe_allow_html=True)
 
                     s = st.session_state.seg_settings[i]
@@ -655,16 +682,15 @@ function ins(tag) {
     # ── 우측 패널 ─────────────────────────────────────────────────────
     with col_right:
         st.markdown('<div class="global-panel">', unsafe_allow_html=True)
-        st.markdown('<h4>전체 설정</h4>', unsafe_allow_html=True)
+        st.markdown('<h4>⚙️ 전체 설정</h4>', unsafe_allow_html=True)
         st.markdown("""
-<div style="background:rgba(37,99,235,0.06);border:1px solid rgba(37,99,235,0.18);
-            border-left:2px solid #2563eb;
-            border-radius:5px;padding:9px 12px;margin-bottom:14px;
-            color:#7d95aa;font-size:0.78rem;line-height:1.5;">
-    음성 생성 시작 전에 설정을 완료해주세요.
+<div style="background:#0d1f40;border:1px solid #1e3a6e;border-left:3px solid #f59e0b;
+            border-radius:8px;padding:9px 12px;margin-bottom:14px;
+            color:#94a3b8;font-size:0.78rem;line-height:1.5;">
+    ⚠️ 아래 설정은 <b style="color:#fbbf24;">음성 생성 시작</b> 전에 완료해주세요.
 </div>""", unsafe_allow_html=True)
 
-        st.markdown('<div class="ctrl-label">언어</div>', unsafe_allow_html=True)
+        st.markdown('<div class="ctrl-label">🌐 언어</div>', unsafe_allow_html=True)
         lang_label = st.selectbox("언어", LANG_LABELS, index=0,
                                   label_visibility="collapsed", key="lang_select")
         selected_lang = LANGUAGES[lang_label]
@@ -689,7 +715,7 @@ function ins(tag) {
 
         st.markdown("""
 <div class="tag-ref">
-    <h5>표현 태그</h5>
+    <h5>🎭 표현 태그</h5>
     <div><span class="tag-pill">&lt;laugh&gt;</span> <span class="tag-meaning">웃음</span></div>
     <div style="margin-top:4px;"><span class="tag-pill">&lt;breath&gt;</span> <span class="tag-meaning">숨소리</span></div>
     <div style="margin-top:4px;"><span class="tag-pill">&lt;sigh&gt;</span> <span class="tag-meaning">한숨</span></div>
@@ -697,7 +723,7 @@ function ins(tag) {
 </div>""", unsafe_allow_html=True)
 
         st.markdown('<div style="margin-top:14px;"></div>', unsafe_allow_html=True)
-        generate_btn = st.button("음성 생성 시작", type="primary",
+        generate_btn = st.button("🎵 음성 생성 시작", type="primary",
                                  use_container_width=True,
                                  disabled=not st.session_state.get("segments"))
 
@@ -707,7 +733,7 @@ function ins(tag) {
             st.audio(st.session_state.audio_bytes, format="audio/wav")
             st.markdown('<div class="dl-btn-wrap">', unsafe_allow_html=True)
             st.download_button(
-                "WAV 저장",
+                "⬇️ WAV 파일 저장하기",
                 data=st.session_state.audio_bytes,
                 file_name="channelA_voice.wav",
                 mime="audio/wav",
@@ -753,7 +779,7 @@ function ins(tag) {
             st.audio(wav_bytes, format="audio/wav")
             st.markdown('<div class="dl-btn-wrap">', unsafe_allow_html=True)
             st.download_button(
-                "WAV 저장",
+                "⬇️ WAV 파일 저장하기",
                 data=wav_bytes,
                 file_name="channelA_voice.wav",
                 mime="audio/wav",
@@ -775,9 +801,9 @@ with tab_guide:
 <div class="guide-grid">
 
   <div class="guide-card">
-    <div class="guide-num">01</div>
+    <div class="guide-num g1">1</div>
     <div>
-      <div class="guide-title">원고 입력</div>
+      <div class="guide-title">📄 원고 입력</div>
       <div class="guide-desc">
         직접인용은 <span class="guide-code">"큰따옴표"</span>로 감싸주세요.<br>
         감정 표현은 태그로 삽입:<br>
@@ -789,20 +815,21 @@ with tab_guide:
   </div>
 
   <div class="guide-card">
-    <div class="guide-num">02</div>
+    <div class="guide-num g2">2</div>
     <div>
-      <div class="guide-title">텍스트 자동 분석</div>
+      <div class="guide-title">🔍 텍스트 자동 분석</div>
       <div class="guide-desc">
         버튼을 누르면 원고가 자동 분리됩니다.<br>
-        초록 = 나레이션 &nbsp;·&nbsp; 파랑 = 직접인용
+        <span style="color:#10b981;">■</span> 초록 = 나레이션<br>
+        <span style="color:#60a5fa;">■</span> 파랑 = 직접인용
       </div>
     </div>
   </div>
 
   <div class="guide-card">
-    <div class="guide-num">03</div>
+    <div class="guide-num g3">3</div>
     <div>
-      <div class="guide-title">목소리 설정</div>
+      <div class="guide-title">🎚️ 목소리 설정</div>
       <div class="guide-desc">
         구간별로 독립 설정:<br>
         목소리 (F1~F5 / M1~M5)<br>
@@ -812,9 +839,9 @@ with tab_guide:
   </div>
 
   <div class="guide-card">
-    <div class="guide-num">04</div>
+    <div class="guide-num g4">4</div>
     <div>
-      <div class="guide-title">전체 설정</div>
+      <div class="guide-title">⚙️ 전체 설정</div>
       <div class="guide-desc">
         구간 간 침묵 · 청크 내 침묵 · 청크 길이를<br>
         우측 패널에서 조정합니다.
@@ -823,13 +850,13 @@ with tab_guide:
   </div>
 
   <div class="guide-card">
-    <div class="guide-num">05</div>
+    <div class="guide-num g5">5</div>
     <div>
-      <div class="guide-title">생성 & 저장</div>
+      <div class="guide-title">🎵 생성 & 저장</div>
       <div class="guide-desc">
-        음성 생성 시작 클릭 후<br>
-        재생 확인 후 WAV 저장<br>
-        <span style="color:#3f5467;font-size:0.78rem;">최초 실행 시 모델 다운로드 1회 (약 268MB)</span>
+        <b>음성 생성 시작</b> 클릭 →<br>
+        재생 확인 후 <b>WAV 파일 저장하기</b><br>
+        <span style="color:#94a3b8;font-size:0.78rem;">최초 실행 시 모델 다운로드 1회 (약 268MB)</span>
       </div>
     </div>
   </div>
